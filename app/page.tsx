@@ -1,5 +1,8 @@
+// ./app/page.tsx (hoặc file tương ứng)
 "use client";
 import { useState } from "react";
+// --- SỬA LỖI 1: Import Image từ next/image ---
+import Image from "next/image";
 import styles from "./_invite_page.module.scss";
 import ArrowLeftIcon from "./icons/ArrowLeftIcon";
 import CheckIcon from "./icons/CheckIcon";
@@ -40,7 +43,14 @@ const InvitePageMobile = () => {
       ? ((activeMilestones - 1) / (milestones.length - 1)) * 100
       : 0;
   const activeEpisodeRewardsPercent =
-    episodeRewards.filter((m) => m.active).length * 100;
+    episodeRewards.filter((m) => m.active).length === 1
+      ? 100 / (episodeRewards.length * 2)
+      : episodeRewards.filter((m) => m.active).length > 1
+      ? ((episodeRewards.filter((m) => m.active).length - 1) /
+          (episodeRewards.length - 1)) *
+        100
+      : 0;
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -90,7 +100,19 @@ const InvitePageMobile = () => {
             </div>
           </div>
           <div className={styles.heroImage}>
-            <img src="/images/invite/friend.png" alt="Character illustration" />
+            {/* --- SỬA LỖI 1: Thay <img> bằng <Image> --- */}
+            <Image
+              src="/images/invite/friend.png"
+              alt="Character illustration"
+              width={150} // Thay bằng chiều rộng thực của ảnh
+              height={250} // Thay bằng chiều cao thực của ảnh
+              style={{
+                width: "100%",
+                height: "auto",
+                objectFit: "contain",
+                transform: "scale(1.3)",
+              }}
+            />
           </div>
         </section>
 
@@ -107,8 +129,9 @@ const InvitePageMobile = () => {
 
         <section className={styles.rewardsSection}>
           <div className={styles.infoBox}>
-            For each friend you invite who opens the AnimeTV app, you'll earn 50
-            coins
+            {/* --- SỬA LỖI 2: Sửa ' thành &apos; --- */}
+            For each friend you invite who opens the AnimeTV app, you&apos;ll
+            earn 50 coins
           </div>
 
           <div className={styles.milestoneCard}>
@@ -159,7 +182,8 @@ const InvitePageMobile = () => {
               </div>
             </div>
             <p className={styles.milestoneCard__link}>
-              List of friends I've invited &gt;
+              {/* --- SỬA LỖI 2: Sửa ' thành &apos; --- */}
+              List of friends I&apos;ve invited &gt;
             </p>
           </div>
 
@@ -235,25 +259,23 @@ const InvitePageMobile = () => {
 
         <section className={styles.instructions}>
           <p className={styles.instructions__title}>
-            Based on the image you provided, here's how to earn coins:
+            {/* --- SỬA LỖI 2: Sửa ' thành &apos; --- */}
+            Based on the image you provided, here&apos;s how to earn coins:
           </p>
           <div className={styles.instructionSteps}>
             <div className={styles.step}>
-              {/* <div className={styles.step__number}>1</div> */}
               <div className={styles.step__description}>
                 <p className={styles.step__title}>Step 01</p>
                 <p>Send your invite code to friends.</p>
               </div>
             </div>
             <div className={styles.step}>
-              {/* <div className={styles.step__number}>2</div> */}
               <div className={styles.step__description}>
                 <p className={styles.step__title}>Step 02</p>
                 <p>Your friend opens the Anime TV app using the code.</p>
               </div>
             </div>
             <div className={styles.step}>
-              {/* <div className={styles.step__number}>3</div> */}
               <div className={styles.step__description}>
                 <p className={styles.step__title}>Step 03</p>
                 <p>Return to this page to claim your reward.</p>
