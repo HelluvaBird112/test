@@ -1,103 +1,269 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
+import styles from "./_invite_page.module.scss";
+import ArrowLeftIcon from "./icons/ArrowLeftIcon";
+import CheckIcon from "./icons/CheckIcon";
+import CopyIcon from "./icons/CopyIcon";
+import EnterIcon from "./icons/EnterIcon";
+import EyeIcon from "./icons/EyeIcon";
+import SendIcon from "./icons/SendIcon";
 
-export default function Home() {
+const InvitePageMobile = () => {
+  const [inviteCode] = useState("FMAA213");
+  const [friendCode, setFriendCode] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(inviteCode);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const milestones = [
+    { count: "+200", multiplier: "x5", active: true },
+    { count: "+500", multiplier: "x10", active: true },
+    { count: "+1000", multiplier: "x20", active: false },
+    { count: "+Vip 1M", multiplier: "x30", active: false },
+  ];
+
+  const episodeRewards = [
+    { episodes: "5 ep", multiplier: "x1", active: true },
+    { episodes: "5 ep", multiplier: "x5", active: false },
+    { episodes: "5 ep", multiplier: "x10", active: false },
+    { episodes: "5 ep", multiplier: "x20", active: false },
+    { episodes: "5 ep", multiplier: "x30", active: false },
+  ];
+
+  const activeMilestones = milestones.filter((m) => m.active).length;
+  const progressPercentage =
+    activeMilestones > 1
+      ? ((activeMilestones - 1) / (milestones.length - 1)) * 100
+      : 0;
+  const activeEpisodeRewardsPercent =
+    episodeRewards.filter((m) => m.active).length * 100;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className={styles.container}>
+      <header className={styles.header}>
+        <div className={styles.backButton}>
+          <ArrowLeftIcon />
         </div>
+        <div className={styles.rulesButton}>Rule | History</div>
+      </header>
+
+      <main className={styles.mainContent}>
+        <section className={styles.hero}>
+          <div className={styles.heroText}>
+            <h1>
+              Invite friends
+              <br />
+              and earn up to
+              <br />
+              <span>500 coin</span>
+              <br />
+              per day!
+            </h1>
+            <div className={styles.inviteCard}>
+              <div className={styles.inviteCode}>
+                <p className={styles.inviteCode__label}>Code invite</p>
+                <p className={styles.inviteCode__code}>{inviteCode}</p>
+              </div>
+              <div className={styles.inviteActions}>
+                <div className={styles.iconButton} onClick={handleCopy}>
+                  {copied ? <CheckIcon /> : <CopyIcon />}
+                </div>
+                <div
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({ url: "https://mytelwap.ringme.vn/" });
+                    } else {
+                      navigator.clipboard.writeText(
+                        "https://mytelwap.ringme.vn/"
+                      );
+                      alert("Link copied! You can now share it manually.");
+                    }
+                  }}
+                  className={styles.iconButton}
+                >
+                  <SendIcon />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={styles.heroImage}>
+            <img src="/images/invite/friend.png" alt="Character illustration" />
+          </div>
+        </section>
+
+        <div className={styles.friendCodeInput}>
+          <input
+            placeholder="Enter your friends code"
+            value={friendCode}
+            onChange={(e) => setFriendCode(e.target.value)}
+          />
+          <div className={styles.friendCodeInput__button}>
+            <EnterIcon />
+          </div>
+        </div>
+
+        <section className={styles.rewardsSection}>
+          <div className={styles.infoBox}>
+            For each friend you invite who opens the AnimeTV app, you'll earn 50
+            coins
+          </div>
+
+          <div className={styles.milestoneCard}>
+            <p className={styles.milestoneCard__title}>
+              Invite friends to reach a milestone and get a gift
+            </p>
+            <div className={styles.milestoneTracker}>
+              <div className={styles.milestoneList}>
+                {milestones.map((milestone, index) => (
+                  <div key={index} className={styles.milestoneItem}>
+                    <div className={styles.milestoneItem__top}>
+                      <div
+                        className={`${styles.milestoneItem__icon} ${
+                          milestone.active ? styles.active : ""
+                        }`}
+                      >
+                        <CheckIcon width={16} height={16} />
+                      </div>
+                      <p
+                        className={`${styles.milestoneItem__text} ${
+                          milestone.active ? styles.active : ""
+                        }`}
+                      >
+                        {milestone.count}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.progressBar}>
+                <div
+                  className={styles.progressFill}
+                  style={{ width: `${progressPercentage}%` }}
+                />
+              </div>
+              <div className={styles.milestoneList}>
+                {milestones.map((milestone, index) => (
+                  <div key={index} className={styles.milestoneItem}>
+                    <p
+                      className={`${styles.milestoneItem__text} ${
+                        milestone.active ? styles.active : ""
+                      }`}
+                    >
+                      {milestone.multiplier}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className={styles.milestoneCard__link}>
+              List of friends I've invited &gt;
+            </p>
+          </div>
+
+          <div className={styles.episodeCard}>
+            <h3 className={styles.episodeCard__title}>
+              Get rewards when friends watch movies
+            </h3>
+            <div className={styles.episodeTracker}>
+              <div className={styles.episodeList}>
+                {episodeRewards.map((reward, index) => (
+                  <div key={index} className={styles.episodeItem}>
+                    <div
+                      className={`${styles.episodeItem__icon} ${
+                        reward.active ? styles.active : ""
+                      }`}
+                    >
+                      {reward.active ? <CheckIcon /> : <EyeIcon />}
+                    </div>
+                    <p className={styles.episodeItem__episodes}>
+                      {reward.episodes}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.progressBarEps}>
+                <div
+                  className={styles.progressFillEps}
+                  style={{ width: `${activeEpisodeRewardsPercent}%` }}
+                />
+              </div>
+              <div className={styles.episodeList}>
+                {episodeRewards.map((reward, index) => (
+                  <div key={index} className={styles.episodeItem}>
+                    <p
+                      className={`${styles.episodeItem__multiplier} ${
+                        reward.active ? styles.active : ""
+                      }`}
+                    >
+                      {reward.multiplier}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={styles.episodeNotes}>
+              <p>
+                Note: Earn coins for referring friends! Each friend must{" "}
+                <span className={styles.highlight}>
+                  watch at least 5 episodes.
+                </span>
+              </p>
+              <div className={styles.rewardsGrid}>
+                <div className={styles.rewardDetail}>
+                  <EyeIcon /> <span>1 friend: 20 coins</span>
+                </div>
+                <div className={styles.rewardDetail}>
+                  <EyeIcon /> <span>5 friends: 50 coins</span>
+                </div>
+                <div className={styles.rewardDetail}>
+                  <EyeIcon /> <span>10 friends: 100 coins</span>
+                </div>
+                <div className={styles.rewardDetail}>
+                  <EyeIcon /> <span>20 friends: 200 coins</span>
+                </div>
+                <div className={styles.rewardDetail}>
+                  <EyeIcon /> <span>30 friends: 500 coins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={styles.primaryButton}>Invite & Earn Coins</div>
+        </section>
+
+        <section className={styles.instructions}>
+          <p className={styles.instructions__title}>
+            Based on the image you provided, here's how to earn coins:
+          </p>
+          <div className={styles.instructionSteps}>
+            <div className={styles.step}>
+              {/* <div className={styles.step__number}>1</div> */}
+              <div className={styles.step__description}>
+                <p className={styles.step__title}>Step 01</p>
+                <p>Send your invite code to friends.</p>
+              </div>
+            </div>
+            <div className={styles.step}>
+              {/* <div className={styles.step__number}>2</div> */}
+              <div className={styles.step__description}>
+                <p className={styles.step__title}>Step 02</p>
+                <p>Your friend opens the Anime TV app using the code.</p>
+              </div>
+            </div>
+            <div className={styles.step}>
+              {/* <div className={styles.step__number}>3</div> */}
+              <div className={styles.step__description}>
+                <p className={styles.step__title}>Step 03</p>
+                <p>Return to this page to claim your reward.</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
-}
+};
+
+export default InvitePageMobile;
