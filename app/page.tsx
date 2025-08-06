@@ -84,7 +84,11 @@ const InvitePageMobile = () => {
                 <div
                   onClick={() => {
                     if (navigator.share) {
-                      navigator.share({ url: "https://mytelwap.ringme.vn/" });
+                      navigator.share({
+                        url: "https://mytelwap.ringme.vn?code=12348fa",
+                        title: "Ringme",
+                        text: "=====Mời bạn vào app với link ====",
+                      });
                     } else {
                       navigator.clipboard.writeText(
                         "https://mytelwap.ringme.vn/"
@@ -182,7 +186,6 @@ const InvitePageMobile = () => {
               </div>
             </div>
             <p className={styles.milestoneCard__link}>
-              {/* --- SỬA LỖI 2: Sửa ' thành &apos; --- */}
               List of friends I&apos;ve invited &gt;
             </p>
           </div>
